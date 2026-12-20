@@ -1,0 +1,234 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a1a"><title>ScanIt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a1a;--lime:#c6ff3d;--coral:#ff5e5b;--vio:#8b5cf6;--org:#ff9f1c;--tx:#f4f3ff;--mu:#a09cc8;--gl:rgba(255,255,255,.07);--dis:'Unbounded','Arial Black',sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--tx);font:500 16px/1.4 Manrope,system-ui,sans-serif;min-height:100vh;
+background:radial-gradient(600px 400px at 90% -5%,rgba(139,92,246,.45),transparent 70%),radial-gradient(500px 400px at -10% 40%,rgba(255,94,91,.25),transparent 70%),radial-gradient(500px 300px at 80% 100%,rgba(198,255,61,.12),transparent 70%),var(--bg);background-attachment:fixed}
+#app{max-width:480px;margin:auto;padding:calc(26px + env(safe-area-inset-top)) 16px 150px}
+h1{font:900 clamp(44px,15vw,68px)/.95 var(--dis);margin:28px 0 8px;letter-spacing:-.04em}h1 span{color:var(--lime)}
+.mu{color:var(--mu);font-size:14px}.c{text-align:center}
+.card{background:var(--gl);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(10px);border-radius:20px;padding:14px;margin:12px 0}
+input,select{width:100%;font:inherit;color:var(--tx);background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.12);border-radius:14px;padding:15px;margin:5px 0;transition:.15s}
+input:focus-visible{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px rgba(198,255,61,.18)}
+button,.btn{font:800 17px Manrope,sans-serif;border:0;border-radius:16px;padding:16px;color:#fff;background:rgba(255,255,255,.1);cursor:pointer;transition:transform .12s,filter .15s,background .15s;width:100%;display:block;text-align:center}
+button:active,.btn:active{transform:scale(.95)}button:focus-visible,.btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media(hover:hover){button:hover:not(:disabled),.btn:hover{filter:brightness(1.2)}}
+button:disabled{opacity:.45}.cta{background:linear-gradient(135deg,var(--lime),#7dff9a);color:#10120a;font-size:20px;padding:20px;box-shadow:0 10px 30px rgba(198,255,61,.3)}
+.cta.co{background:linear-gradient(135deg,var(--coral),var(--vio));color:#fff;box-shadow:0 10px 30px rgba(139,92,246,.35)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:24px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%);z-index:5}.dock>*{max-width:448px;margin:6px auto 0}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between}header button{width:auto;padding:10px 14px;font-size:15px}
+.chip{font:900 20px var(--dis);letter-spacing:.14em;color:var(--lime)}
+.seg{display:flex;gap:6px;margin:6px 0 12px}.seg button{padding:11px 4px;font-size:14px;background:rgba(255,255,255,.07)}.seg .on{background:var(--vio);box-shadow:0 0 0 2px rgba(255,255,255,.25) inset}
+.lbl{font:700 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-top:8px}
+.hero{margin:14px 0;padding:26px 16px;border-radius:28px;text-align:center;background:linear-gradient(160deg,rgba(139,92,246,.55),rgba(255,94,91,.35));border:1.5px solid rgba(255,255,255,.2);box-shadow:0 20px 50px rgba(139,92,246,.3)}
+.hero small{color:#e6e1ff;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.word{font:900 clamp(34px,11.5vw,58px)/1.05 var(--dis);margin-top:10px;color:var(--lime);word-break:break-word;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.pop{animation:pop .55s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.7) rotate(-3deg);opacity:0}}
+.timer{display:flex;align-items:center;gap:12px;margin:10px 0}.timer b{font:900 34px var(--dis);min-width:62px}
+.bar{flex:1;height:14px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-radius:9px;transition:width .3s linear,background .3s}.bar .o{background:var(--org)}.bar .r{background:var(--coral);animation:bl .5s infinite alternate}@keyframes bl{to{opacity:.5}}
+.pl{display:flex;align-items:center;gap:10px;padding:9px 6px;border-radius:12px}.pl .nm{flex:1;font-weight:700}.pl b{font:700 18px var(--dis)}.pl u{color:var(--lime);text-decoration:none;font-size:13px;margin-left:6px}.pl em{color:var(--lime);font-style:normal;font-weight:800}
+.flash{animation:fl 1.4s}@keyframes fl{0%,40%{background:rgba(198,255,61,.35);transform:scale(1.03)}}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--dis);font-style:normal;flex:none}.av.big{width:52px;height:52px;font-size:20px;margin:auto}
+.ai{display:flex;gap:10px;align-items:center;justify-content:center;padding:14px;border-radius:16px;background:rgba(139,92,246,.3);font-weight:700}.ai i{width:14px;height:14px;border-radius:50%;background:var(--lime);animation:pu 1s infinite}@keyframes pu{0%{box-shadow:0 0 0 0 rgba(198,255,61,.7)}100%{box-shadow:0 0 0 16px transparent}}
+.done{padding:14px;text-align:center;border-radius:16px;background:rgba(198,255,61,.15);color:var(--lime);font-weight:800}
+.podium{display:flex;gap:8px;align-items:flex-end;margin:20px 0}.pod{flex:1;text-align:center}.pod b{display:block;margin:6px 0;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.blk{border-radius:14px 14px 0 0;display:grid;place-content:center;font:900 20px var(--dis);background:linear-gradient(var(--vio),rgba(139,92,246,.3))}.p0 .blk{background:linear-gradient(var(--lime),rgba(198,255,61,.25));color:#10120a}
+.fail{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}.fail q{display:block;font-weight:700;font-style:italic}.fail small{color:var(--mu)}
+#cam{display:none;position:fixed;inset:0;background:#000;z-index:20}#cam.on{display:block}#cam video{width:100%;height:100%;object-fit:cover}
+.camtop{position:absolute;top:calc(12px + env(safe-area-inset-top));left:0;right:0;text-align:center;font:900 30px var(--dis);text-shadow:0 2px 8px #000}
+.camdock{position:absolute;left:0;right:0;bottom:0;padding:20px 24px calc(24px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between}
+.ghost{width:60px;height:60px;border-radius:50%;padding:0;font-size:24px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.shutter{width:84px;height:84px;border-radius:50%;padding:0;background:#fff;border:6px solid rgba(255,255,255,.5);background-clip:padding-box}
+.camerr{display:none;position:absolute;inset:0;flex-direction:column;gap:16px;align-items:center;justify-content:center;padding:30px;text-align:center;background:rgba(11,10,26,.95)}.camerr .btn{background:var(--vio);max-width:320px}
+#toasts{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:30;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--lime);color:#10120a;font:800 18px Manrope;padding:12px 18px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:ti .35s cubic-bezier(.2,1.4,.4,1)}.toast.bad{background:var(--coral);color:#fff;font-size:15px}@keyframes ti{from{transform:translateY(-30px);opacity:0}}
+.cf{position:fixed;bottom:30%;width:8px;height:13px;z-index:40;pointer-events:none;animation:cf 1.2s ease-out forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+#err{position:fixed;top:8px;left:8px;right:8px;background:var(--coral);padding:10px;border-radius:12px;display:none;z-index:50;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.dock{pointer-events:none}.dock>*{pointer-events:auto}#err,#status{pointer-events:none}
+#status{display:none;position:fixed;top:calc(4px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font:700 11px Manrope,sans-serif;padding:3px 10px;border-radius:20px;z-index:6}
+#status.ok{display:block;background:rgba(198,255,61,.18);color:var(--lime)}#status.warn{display:block;background:rgba(255,159,28,.25);color:var(--org)}#status.bad{display:block;background:rgba(255,94,91,.3);color:#fff}
+.in-bad{border-color:var(--coral)!important;box-shadow:0 0 0 4px rgba(255,94,91,.2)}
+</style></head><body><div id="app"></div><div id="cam"></div><div id="toasts"></div><div id="err"></div><div id="status"></div>
+<script>
+// ===== КОНФИГ: без ключей — демо (вкладки одного браузера) и mock-ИИ =====
+const MODE_D={normal:"+1 балл за верное фото",fast:"+2 балла в первые 10 сек, потом +1",first:"+1 только первому, раунд сразу заканчивается"};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+const me={id:Math.random().toString(36).slice(2,9),name:ls("si_name")||""};
+const ALPHA="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",genCode=()=>Array.from({length:5},()=>ALPHA[Math.floor(Math.random()*ALPHA.length)]).join("");
+// Код из чего угодно: "ab12c", " AB 12C ", ссылка с ?room=, #room=, /room/КОД или #КОД
+function parseCode(s){s=String(s||"").trim();const m=s.match(/[?&#]room=([A-Za-z0-9]+)/i)||s.match(/\/room\/([A-Za-z0-9]+)/i)||s.match(/#([A-Za-z0-9]+)$/);if(m)return m[1].toUpperCase().slice(0,6);if(/[\/.:?=]/.test(s))return"";return s.replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,6)}
+const baseUrl=()=>location.href.split(/[?#]/)[0].replace(/\/room\/[^/]*$/,"/");
+const roomLink=()=>baseUrl()+"?room="+S.code;
+let urlCode=parseCode(location.href);
+let S=null,isHost=false,roomCode="",busy=false,connecting=false,netBad=false,wasBad=false,needRejoin=false,skew=0,pollT=null,pollGen=0,pollN=0,lastOk=0,lastSig=null,prev={},flash={},seenR=-1,seenP="",warned=false,acting=false;
+const fixBtns=()=>document.querySelectorAll("button:not([type])").forEach(b=>b.type="button");
+const lock=on=>document.querySelectorAll("#app button").forEach(b=>b.disabled=on);
+function err(m){const e=$("#err");e.textContent=m;e.style.display="block";clearTimeout(err.t);err.t=setTimeout(()=>e.style.display="none",4500)}
+function toast(t,bad){const e=document.createElement("div");e.className="toast"+(bad?" bad":"");e.textContent=t;$("#toasts").appendChild(e);setTimeout(()=>e.remove(),3400)}
+function confetti(){for(let i=0;i<28;i++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${50+(Math.random()-.5)*30}%;background:hsl(${Math.random()*360} 90% 60%);--x:${(Math.random()-.5)*320}px;--y:${-120-Math.random()*240}px;animation-delay:${Math.random()*.15}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}}
+
+// ===== Копирование: Clipboard API -> запасной textarea + execCommand =====
+async function copyToClipboard(text,btn){
+  let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+  if(!ok){try{const t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,text.length);ok=document.execCommand("copy");t.remove()}catch(e){}}
+  if(btn){const o=btn.dataset.o||btn.textContent;btn.dataset.o=o;btn.textContent=ok?"Скопировано! ✓":"Не вышло";clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=o},2000)}
+  ok?toast("Скопировано"):toast("Не удалось скопировать. Выделите вручную: "+text,true);
+  return ok;
+}
+
+// ===== Статус подключения =====
+function setStatus(t,k){const e=$("#status");e.textContent=t;e.className=t?k:""}
+function refreshStatus(){
+  if(!roomCode)return;
+  if(netBad||Date.now()-lastOk>8000){setStatus("Ошибка соединения","bad");if(!wasBad)toast("Проблема со связью, пробуем восстановить…",true);wasBad=true}
+  else{setStatus("Подключено","ok");wasBad=false}
+}
+setInterval(refreshStatus,1500);
+
+// ===== Клиент общего хранилища: все действия идут через /api/room =====
+async function api(action,data){
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),action==="submit"?30000:10000);let r,j;
+  try{r=await fetch("/api/room",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,id:me.id,name:me.name,code:roomCode,...data}),signal:ac.signal});j=await r.json()}
+  catch(e){const x=new Error(e&&e.name==="AbortError"?"сервер не отвечает":"нет связи с сервером (игру нужно открывать по адресу на Vercel)");x.net=true;throw x}
+  finally{clearTimeout(to)}
+  if(!r.ok){const x=new Error((j&&(j.message||j.error))||"ошибка");x.code=j&&j.error;throw x}
+  return j;
+}
+function apply(j){
+  skew=j.now-Date.now();const s=j.state;s.endsAt=s.endsAt-skew; // время сервера -> локальные часы
+  S=s;isHost=s.host===me.id;needRejoin=!s.players[me.id];lastOk=Date.now();netBad=false;
+  if(j.storage==="memory"&&!warned){warned=true;toast("Хранилище Upstash не подключено — на Vercel игра будет работать нестабильно",true)}
+  render();
+}
+function startPoll(){
+  clearTimeout(pollT);pollN=0;const my=++pollGen;
+  const loop=async()=>{
+    if(!roomCode||my!==pollGen)return;
+    try{pollN++;const j=await api(needRejoin?"join":"state",{hb:pollN%5===1});if(roomCode&&my===pollGen)apply(j)}
+    catch(e){if(my!==pollGen)return;if(e.code==="not_found"){toast("Комната закрыта или удалена",true);return leave(true)}netBad=true}
+    refreshStatus();if(roomCode&&my===pollGen)pollT=setTimeout(loop,1000);
+  };
+  pollT=setTimeout(loop,700);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&roomCode)startPoll()});
+
+async function enter(host){
+  if(connecting||S)return;
+  const inName=$("#inName"),inCode=$("#inCode");if(!inName||!inCode)return;
+  let name=(inName.value||"").trim().slice(0,16);
+  if(!name){name="Игрок "+(2+Math.floor(Math.random()*98));inName.value=name;toast("Имя не указано — вы «"+name+"»")}
+  let c="";
+  if(!host){c=parseCode(inCode.value);inCode.value=c;if(!c){inCode.classList.add("in-bad");inCode.focus();return err("Введите код комнаты или вставьте ссылку")}}
+  me.name=name;ls("si_name",name);netBad=false;connecting=true;lock(true);setStatus("Подключение...","warn");
+  try{
+    const j=await api(host?"create":"join",{code:c});
+    roomCode=j.state.code;lastOk=Date.now();apply(j);startPoll();refreshStatus();
+    if(!host&&(S.phase==="round"||S.phase==="results"))toast("Игра уже идёт — вы в текущем раунде");
+  }catch(e){
+    setStatus(e.net?"Ошибка соединения":"",e.net?"bad":"");
+    if(e.code==="not_found"){inCode.classList.add("in-bad");err("Комната не найдена")}
+    else err(e.code==="room_full"?"Комната заполнена":"Не удалось подключиться: "+e.message);
+  }finally{connecting=false;if(!S)lock(false)}
+}
+function leave(silent){
+  const had=roomCode;clearTimeout(pollT);pollGen++;roomCode="";closeCam();
+  if(had&&!silent)api("leave",{code:had}).catch(()=>{});
+  S=null;isHost=false;busy=false;netBad=false;wasBad=false;needRejoin=false;urlCode="";
+  try{history.replaceState(null,"",baseUrl())}catch(e){}
+  setStatus("");render(true);
+}
+async function act(action,data){try{apply(await api(action,data))}catch(e){toast(e.message||"Ошибка",true);if(e.code==="not_found")leave(true)}}
+async function once(action,data){if(acting)return;acting=true;try{await act(action,data)}finally{acting=false}}
+const startRound=()=>once("start"),nextNow=()=>once("next"),again=()=>once("again");
+function setS(k,v){if(!isHost)return;v=isNaN(v)?v:+v;S.settings[k]=v;render();act("settings",{k,v})}
+
+// ===== Камера: видоискатель через getUserMedia =====
+let stream=null,facing="environment";
+const canShoot=()=>{const p=S&&S.players[me.id];return !!(p&&S.phase==="round"&&!busy&&!p.found)};
+function stopStream(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function closeCam(){stopStream();const c=$("#cam");c.className="";c.innerHTML=""}
+async function openCam(){
+  if(!canShoot())return toast("Сейчас снимать нельзя",true);const c=$("#cam");c.className="on";
+  c.innerHTML=`<video id="v" playsinline autoplay muted></video><div class="camtop" id="tm2"></div><div class="camerr" id="ce"></div><div class="camdock"><button class="ghost" aria-label="Закрыть" onclick="closeCam()">✕</button><button class="shutter" aria-label="Снять" onclick="shoot()"></button><button class="ghost" aria-label="Сменить камеру" onclick="flip()">⟲</button></div>`;
+  fixBtns();tick();await startStream();
+}
+async function startStream(){
+  stopStream();
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return camErr("Камера недоступна: браузер не поддерживает доступ или страница открыта не по HTTPS.");
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}},audio:false});
+    const v=$("#v");if(!v){stopStream();return}v.srcObject=stream;v.style.transform=facing==="user"?"scaleX(-1)":"";await v.play()}
+  catch(e){camErr(e&&e.name==="NotAllowedError"?"Доступ к камере запрещён. Разрешите его в настройках браузера или снимите через системную камеру.":"Не удалось открыть камеру. Можно снять через системную камеру.")}
+}
+function camErr(m){const e=$("#ce");if(!e)return;e.style.display="flex";e.innerHTML=`<p>${m}</p><label class="btn">📷 Системная камера<input type="file" accept="image/*" capture="environment" hidden onchange="onFile(event)"></label><button class="ghost" style="width:auto;padding:0 24px;border-radius:30px" onclick="closeCam()">Закрыть</button>`;fixBtns()}
+function flip(){facing=facing==="environment"?"user":"environment";startStream()}
+const elapsed=()=>S.settings.time*1000-(S.endsAt-Date.now());
+function shoot(){
+  try{
+    const v=$("#v");if(!v||!v.videoWidth)return toast("Камера ещё запускается…",true);if(!canShoot())return;const el=elapsed();
+    const k=Math.min(1,1024/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement("canvas");
+    c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+    const b64=c.toDataURL("image/jpeg",.8).split(",")[1];closeCam();submit(b64,el);
+  }catch(e){toast("Не удалось сделать снимок",true)}
+}
+function compressFile(file){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,1024/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.8).split(",")[1])};img.onerror=no;img.src=u})}
+async function onFile(e){const f=e.target.files[0];e.target.value="";if(!f||!canShoot())return;const el=elapsed();closeCam();try{submit(await compressFile(f),el)}catch(x){err("Не удалось прочитать фото")}}
+
+// ===== Проверка фото: сервер сам вызывает Vision и начисляет очки =====
+async function submit(b64,el){
+  if(busy||!S)return;busy=true;render();
+  try{const j=await api("submit",{image:b64,el});apply(j);const r=j.result||{};if(r.reason)toast(r.reason,!r.found)}
+  catch(e){toast("Ошибка проверки: "+e.message,true);if(e.code==="not_found")leave(true)}
+  finally{busy=false;render()}
+}
+
+// ===== UI =====
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const av=(n,big)=>`<i class="av${big?" big":""}" style="background:hsl(${hue(n)} 70% 42%)">${esc((n[0]||"?").toUpperCase())}</i>`;
+const board=()=>Object.entries(S.players).sort((a,b)=>b[1].score-a[1].score).map(([id,p])=>`<div class="pl ${flash[id]?"flash":""}">${av(p.name)}<span class="nm">${esc(p.name)}${p.host?" 👑":""}${id===me.id?" <small class='mu'>вы</small>":""}</span>${S.phase==="round"&&p.found?"<em>✓</em>":""}<b>${p.score}${p.gain&&S.phase==="results"?`<u>+${p.gain}</u>`:""}</b></div>`).join("");
+const seg=(k,o)=>`<div class="seg">${Object.entries(o).map(([v,l])=>`<button class="${S.settings[k]==v?"on":""}" onclick="setS('${k}','${v}')">${l}</button>`).join("")}</div>`;
+const head=()=>`<header><button onclick="leave()" aria-label="Выйти">← Выйти</button><div class="chip" role="button" onclick="copyToClipboard(S.code)">${S.code}</div></header>`;
+function render(force){
+  const sig=JSON.stringify([S&&{...S,left:0,endsAt:0},busy]);if(sig===lastSig&&!force)return;lastSig=sig;
+  flash={};
+  if(S){for(const[id,p]of Object.entries(S.players)){if(prev[id]!==undefined&&p.score>prev[id]){flash[id]=1;if(id===me.id){const d=p.score-prev[id];toast(`+${d} ${d===1?"балл":"балла"}!`);confetti()}}prev[id]=p.score}for(const id in prev)if(!S.players[id])delete prev[id]}else prev={};
+  const pop=S&&(S.round!==seenR||S.phase!==seenP);seenR=S?S.round:-1;seenP=S?S.phase:"";
+  if($("#cam").className==="on"&&!canShoot()&&!busy)closeCam();
+  const a=$("#app");
+  if(!S){
+    a.innerHTML=`<h1>Scan<span>It</span> 📸</h1><div class="mu">Найди предмет, сфоткай — ИИ решит, засчитать ли очко.</div><div class="card"><input id="inName" placeholder="Ваше имя (необязательно)" maxlength="16" value="${esc(me.name)}" autocomplete="nickname"><input id="inCode" placeholder="Код или ссылка на комнату" value="${esc(urlCode)}" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase" oninput="this.classList.remove('in-bad')" onkeydown="if(event.key==='Enter')enter(false)"><button onclick="enter(false)">Войти по коду</button></div><div class="mu c">Комнаты общие для всех устройств</div><div class="dock">${urlCode?`<button class="cta" onclick="enter(false)">Войти в комнату ${esc(urlCode)}</button><button onclick="enter(true)">Создать свою комнату</button>`:`<button class="cta" onclick="enter(true)">Создать комнату</button>`}</div>`;
+    fixBtns();return;
+  }
+  const ph=S.phase,st=S.settings;let h=head(),d="";
+  if(ph==="lobby"){
+    h+=`<h1 style="font-size:38px;margin:20px 0 4px">Комната</h1><div class="mu">Позови друзей по коду или ссылке</div><div style="display:flex;gap:8px;margin:10px 0"><button onclick="copyToClipboard(S.code,this)">Копировать код</button><button onclick="copyToClipboard(roomLink(),this)">Копировать ссылку</button></div><div class="card">${board()}</div>`;
+    if(isHost){h+=`<div class="card"><div class="lbl">Раундов</div>${seg("rounds",{3:3,5:5,7:7,10:10})}<div class="lbl">Время</div>${seg("time",{30:"30 с",45:"45 с",60:"60 с"})}<div class="lbl">Режим очков</div>${seg("mode",{normal:"Обычный",fast:"Быстрый",first:"Первый"})}<div class="mu">${MODE_D[st.mode]}</div><div class="lbl" style="margin-top:14px">Задания</div>${seg("kind",{classic:"Классика",cond:"С условием"})}</div>`;d=`<button class="cta" onclick="startRound()">Начать игру</button>`}
+    else{h+=`<div class="card"><b>${st.rounds} раундов по ${st.time} с</b><div class="mu">${{normal:"Обычный",fast:"Быстрый бонус",first:"Только первый"}[st.mode]}: ${MODE_D[st.mode]}<br>Задания: ${st.kind==="cond"?"с условием":"классика"}</div></div>`;d=`<div class="ai"><i></i>Ждём, пока хост начнёт игру</div>`}
+  }else if(ph==="round"){
+    const mine=S.players[me.id]&&S.players[me.id].found;
+    h+=`<div class="mu c" style="margin-top:10px">Раунд ${S.round}/${st.rounds}</div><div class="hero ${pop?"pop":""}"><small>${st.kind==="cond"?"Найди":"Найди предмет"}</small><div class="word">${esc(S.word)}</div></div><div class="timer"><b id="tm"></b><div class="bar"><i id="bar"></i></div></div>${busy?'<div class="ai"><i></i>ИИ проверяет фото...</div>':mine?'<div class="done">Засчитано ✓ Ждём остальных…</div>':""}<div class="card">${board()}</div>`;
+    d=`<button class="cta co" onclick="openCam()" ${busy||mine?"disabled":""}>📷 Сфоткать</button>`;
+  }else if(ph==="results"){
+    h+=`<div class="mu c" style="margin-top:14px">Итоги раунда ${S.round}</div><div class="hero ${pop?"pop":""}"><div class="word" style="font-size:clamp(28px,9vw,44px)">${esc(S.word)}</div></div><div class="card">${board()}</div><div class="mu c">Дальше через <span id="tm"></span> с…</div>`;
+    if(isHost)d=`<button class="cta" onclick="nextNow()">${S.round>=st.rounds?"К финалу →":"Следующий раунд →"}</button>`;
+  }else{
+    const r=Object.values(S.players).sort((a,b)=>b.score-a.score).slice(0,3),M=["🥇","🥈","🥉"],Hh=[120,86,62];
+    const fl=[...S.fails].sort((a,b)=>b.r.length-a.r.length).slice(0,3);
+    h+=`<h1 style="font-size:40px;margin:18px 0 0">Финал 🏆</h1><div class="podium">${[1,0,2].filter(i=>r[i]).map(i=>`<div class="pod p${i}">${av(r[i].name,1)}<b>${esc(r[i].name)}</b><div class="blk" style="height:${Hh[i]}px">${M[i]}<br>${r[i].score}</div></div>`).join("")}</div><div class="card"><div class="lbl" style="margin:0 0 6px">Зал славы и смешные провалы ИИ</div>${fl.length?fl.map(f=>`<div class="fail"><q>«${esc(f.r)}»</q><small>${esc(f.n)} искал: ${esc(f.w)}</small></div>`).join(""):'<div class="mu">Провалов не было — все молодцы!</div>'}</div>`;
+    d=(isHost?`<button class="cta" onclick="again()">Сыграть ещё раз</button>`:"")+`<button onclick="leave()">Выйти в меню</button>`;
+  }
+  a.innerHTML=h+(d?`<div class="dock">${d}</div>`:"");fixBtns();tick();
+}
+function tick(){
+  if(!S)return;const l=Math.max(0,S.endsAt-Date.now()),s=Math.ceil(l/1000);
+  document.querySelectorAll("#tm,#tm2").forEach(e=>e.textContent=s);
+  const b=$("#bar");if(b){b.style.width=(S.phase==="round"?l/(S.settings.time*1000)*100:0)+"%";b.className=s<=5?"r":s<=10?"o":""}
+}
+setInterval(tick,250);render(true);
+</script></body></html>
