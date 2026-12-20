@@ -1,0 +1,4 @@
+{
+  "functions": { "api/room.js": { "maxDuration": 30 }, "api/check.js": { "maxDuration": 30 } },
+  "rewrites": [{ "source": "/room/:code", "destination": "/index.html" }]
+}
